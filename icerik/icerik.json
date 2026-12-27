@@ -1,9 +1,10 @@
 {
- "surum": 202612271647,
+ "surum": 202612271705,
  "dosyalar": {
   "takvim_verisi/2026/amsterdam.json": "2f973b600c676a1b06222e715d9b383580ebcb9e5d65246aa5003f7ba08eb10f",
   "takvim_verisi/2026/beringen.json": "c3819813edec0b0d9257cc4bf3ab8134bd4228d732ec183f8372e942f4351398",
   "takvim_verisi/2026/berlin.json": "a4f395b8d146f3dd435c8c7bd07f037d6f3116d70f25f27967bf359e2d5aecd3",
+  "takvim_verisi/2026/dini_gunler.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
   "takvim_verisi/2026/frankfurt.json": "9965e438a1dc8aabfd02d919a2136b3e931e746e595118c54e662cc2f4fa7c86",
   "takvim_verisi/2026/hamburg.json": "3484a850293f72fcfc870dab9e40acdfb18e5b8d5712003b52ea20781e1ac4c7",
   "takvim_verisi/2026/kiel.json": "3fab67f519f6a508cbc04a5055a4d34acaa3e1ea2b5b7f66a34d1cbcf8eed76e",
@@ -18,6 +19,7 @@
   "takvim_verisi/2027/amsterdam.json": "3a6cf37bd424a74f2818e70f3a950f903b02c28e3b0b12b68a722540e2e69a32",
   "takvim_verisi/2027/beringen.json": "bb7e0aebbf708a8eb923419bce08a21b2606067cd58b4237f30841209b85796e",
   "takvim_verisi/2027/berlin.json": "3acebf14f2e4698d6ef5773ea93467f6420be2a53c87361c4f497931868c1fd4",
+  "takvim_verisi/2027/dini_gunler.json": "320c6e610b4ca08e2341166eff0c00b032bd8c94de19a3afb51bbbe9039fbc7f",
   "takvim_verisi/2027/frankfurt.json": "707c72529e992cee19ea3781b5cf0562d4c41c982108229b11fb4f92cd56de64",
   "takvim_verisi/2027/hamburg.json": "6c3bf69f39b378e54e2116eefe6c5dd5e5da758620cb7affc06fc30b942fab87",
   "takvim_verisi/2027/kiel.json": "39ff51ff0048df303edee2ac0c3bf672cafec2577b52ff8c4fa0253d45d122dc",
@@ -225,7 +227,7 @@
   "takvim_verisi/2027/yerler/d7.json": "5b998fce7a694010adfbd1d069c3adaec2438a99238eff06f583b7677ce94301",
   "takvim_verisi/2027/yerler/d8.json": "4a0399f44e4d77a06fc5d81e6ff2799946764d487cf3b9d1312e6c09201943eb",
   "takvim_verisi/2027/yerler/d9.json": "bdb70d56d0cbe45202883ebe2f77730bd975cc178dfc02dad2e86f7742675152",
-  "takvim_verisi/bolgeler.json": "e30759dfbcf4ad712bb9eceae7c4accad71539e15ff14c7698dac3dfd372a0cf",
+  "takvim_verisi/bolgeler.json": "a564d0076059879773dc07f2df338c4c5d63ffed24d1f909d50fafdb5a098090",
   "takvim_verisi/yerler.json": "ed85613ed580eeddcaa722e3781ba0330bacece03956860e129594788758294b",
   "temalar/aydinlik.json": "ab46f63117f7027bc1707710f0d07b92c06d71b9526d4061f35235a161dfc3ef",
   "temalar/gece.json": "f8ddc406539a2507ce8f8aa2f5437529f62fb53bf230f840c0262de23793cdf4",
