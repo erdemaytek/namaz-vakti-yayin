@@ -1,5 +1,5 @@
 {
- "surum": 202612272032,
+ "surum": 202612272038,
  "dosyalar": {
   "takvim_verisi/2026/dini_gunler.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
   "takvim_verisi/2026/tarihi_olaylar.json": "01f7306a27807f4e705f6c65e7070ed2648f5672a56e57cb48221476ecf887ef",
@@ -401,7 +401,9 @@
   "temalar/aydinlik.json": "ab46f63117f7027bc1707710f0d07b92c06d71b9526d4061f35235a161dfc3ef",
   "temalar/gece.json": "f8ddc406539a2507ce8f8aa2f5437529f62fb53bf230f840c0262de23793cdf4",
   "temalar/klasik.json": "0e521ab8a9ff44ee881462b13d5db8fa20e1a7896cf1f55d073c22a41bfc2f64",
-  "temalar/temalar.json": "074daa4854d626551e70595909fe8c44dbc841b6e7413a9e302c204f01be80dc",
+  "temalar/lacivert.json": "9b12e713d4309d7271c2ad658a0f87bb27a421438270fedfd6c9def7f3fb202a",
+  "temalar/temalar.json": "970a02d8317e7c030f823fb5b994fd67baefd5643a10794f22a10e008d3f2edf",
+  "temalar/turkuaz.json": "3cb85e34d445d6b2d1d9e301e22c8b5e90463db22ab41c6d2ef4f44177f273f0",
   "temalar/zumrut.json": "d37c9cfe52f1ad6f099b9b54c9f4b524badf7cfba879599ebbf2bc7fa4f27898"
  }
 }

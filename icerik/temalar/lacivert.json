@@ -1,0 +1,22 @@
+{
+  "ad": "Lacivert",
+  "arkaPlanGorseli": "",
+  "renkler": {
+    "zemin": "#0c1f4a",
+    "saat-zemin": "#071433",
+    "saat-yazi": "#ffffff",
+    "tarih-zemin": "#ffffff",
+    "tarih-yazi": "#0c1f4a",
+    "vakit-zemin": "#ffffff",
+    "vakit-yazi": "#0c1f4a",
+    "vakit-baslik-zemin": "#1f3f8f",
+    "vakit-baslik-yazi": "#ffffff",
+    "aktif-zemin": "#e0b03c",
+    "aktif-yazi": "#141003",
+    "kalan-baslik-zemin": "#1f3f8f",
+    "kalan-baslik-yazi": "#ffffff",
+    "kalan-zemin": "#071433",
+    "kalan-yazi": "#ffffff",
+    "vurgu": "#e0b03c"
+  }
+}

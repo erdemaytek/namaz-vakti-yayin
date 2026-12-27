@@ -1,0 +1,22 @@
+{
+  "ad": "Turkuaz",
+  "arkaPlanGorseli": "",
+  "renkler": {
+    "zemin": "#0b7f8b",
+    "saat-zemin": "#075e69",
+    "saat-yazi": "#ffffff",
+    "tarih-zemin": "#e9f8f8",
+    "tarih-yazi": "#0a3d47",
+    "vakit-zemin": "#ffffff",
+    "vakit-yazi": "#0a3d47",
+    "vakit-baslik-zemin": "#12989f",
+    "vakit-baslik-yazi": "#ffffff",
+    "aktif-zemin": "#f2a33a",
+    "aktif-yazi": "#1d1405",
+    "kalan-baslik-zemin": "#12989f",
+    "kalan-baslik-yazi": "#ffffff",
+    "kalan-zemin": "#075e69",
+    "kalan-yazi": "#ffffff",
+    "vurgu": "#5fe0dc"
+  }
+}
