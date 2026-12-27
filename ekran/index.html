@@ -7,14 +7,14 @@
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <title>Namaz Vakti</title>
   <link rel="stylesheet" href="css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/Site.css?v=5.6">
+  <link rel="stylesheet" href="css/Site.css?v=5.7">
 
   <!-- Uzaktan rahat okunabilirlik ve modern uyum için yerel aktarılan font eklentileri -->
   <link rel="stylesheet" href="css/local-fonts.css?v=4.0">
   <script>window.ICERIK_KOKU = "../icerik/";</script>
-  <script src="js/tema.js?v=5.6"></script>
+  <script src="js/tema.js?v=5.7"></script>
 
-  <link rel="stylesheet" href="css/web.css?v=5.6">
+  <link rel="stylesheet" href="css/web.css?v=5.7">
   <link rel="manifest" href="uygulama.webmanifest">
   <link rel="icon" href="../simge.png">
   <link rel="apple-touch-icon" href="../simge.png">
@@ -113,7 +113,7 @@
           <p v-if="aramaMetni.trim() && !aramaSonuclari.length" class="mb-0 mt-2">{{ yerlerHazir ? 'Sonuç bulunamadı.' : 'Yer listesi yükleniyor…' }}</p>
         </div>
         <button type="button" class="yer mt-2" role="checkbox" :aria-checked="hicriOnde ? 'true' : 'false'" @click="hicriDegistir">{{ hicriOnde ? '☑' : '☐' }} Hicri tarihi öne çıkar</button>
-        <button type="button" class="yer" role="checkbox" :aria-checked="yatsi75 ? 'true' : 'false'" @click="yatsiTikla">{{ yatsi75 ? '☑' : '☐' }} Yatsı, akşamdan 75 dakika sonra girsin</button>
+        <button type="button" class="yer" role="checkbox" :aria-checked="yatsi75 ? 'true' : 'false'" @click="yatsiTikla">{{ yatsi75 ? '☑' : '☐' }} Yatsı, akşamdan 75 dakika sonra girsin (bazı bölgelerde)</button>
         <div v-if="yatsiOnayi" class="onay-kutusu">
           <strong>Emin misiniz?</strong> {{ yatsiOnayMetni }}
           <div class="d-flex mt-2">
@@ -139,13 +139,11 @@
       </div>
     </div>
   </div>
-  <script src="js/jquery-3.4.1.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
   <script src="js/vue.js"></script>
-  <script src="js/arama.js?v=5.6"></script>
-  <script src="js/ekran.js?v=5.6"></script>
-  <script src="js/vakit.js?v=5.6"></script>
-  <script src="js/vue_app.js?v=5.6"></script>
+  <script src="js/arama.js?v=5.7"></script>
+  <script src="js/ekran.js?v=5.7"></script>
+  <script src="js/vakit.js?v=5.7"></script>
+  <script src="js/vue_app.js?v=5.7"></script>
 </body>
 
 </html>

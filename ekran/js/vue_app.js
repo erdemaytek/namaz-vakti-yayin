@@ -3,12 +3,18 @@ const aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz",
 
 const ICERIK_KOKU = window.ICERIK_KOKU || ''; // yalnızca internetten açılan sürümde doludur
 const YATSI_FARKI_DK = 75;
-const VARSAYILAN_YER = { id: "d907", ad: "Menzil, Adıyaman", ulke: "Türkiye" };
 
 // Son seçilen yer. Kimlik c<şehir> ya da d<ilçe> biçimindedir; tanınmayan kayıt varsayılana döner.
 function kayitliYer() {
+    const varsayilan = Ekran.varsayilanYer(!!window.masaustu, location.search);
     const id = localStorage.getItem('selectedCity');
-    if (!/^[cd]\d+$/.test(id || '')) return VARSAYILAN_YER;
+    if (!/^[cd]\d+$/.test(id || '')) {
+        // Kaydedilir ki varsayılan ileride değişirse çalışan ekranın yeri kendiliğinden değişmesin.
+        localStorage.setItem('selectedCity', varsayilan.id);
+        localStorage.setItem('selectedCityAd', varsayilan.ad);
+        localStorage.setItem('selectedCityUlke', varsayilan.ulke);
+        return varsayilan;
+    }
     return { id, ad: localStorage.getItem('selectedCityAd') || id, ulke: localStorage.getItem('selectedCityUlke') || '' };
 }
 
@@ -83,7 +89,7 @@ var app = new Vue({
         yatsiOnayMetni() {
             const satir = this.hamVakitSatiri(Vakit.tarihAnahtari(new Date()));
             const ornek = satir ? ` Bugün ${satir.yatsi} yerine ${Vakit.yatsiAksamdanSonra(satir, YATSI_FARKI_DK).yatsi} görünecek.` : "";
-            return `${this.yer.ad} için takvimdeki yatsı vakti yerine akşamdan ${YATSI_FARKI_DK} dakika sonrası kullanılacak.${ornek} Bu, Menzil'e özel bir uygulamadır; başka yerlerde açmayın.`;
+            return `${this.yer.ad} için takvimdeki yatsı vakti yerine akşamdan ${YATSI_FARKI_DK} dakika sonrası kullanılacak.${ornek} Yalnızca bazı bölgelerde kullanılır; emin değilseniz açmayın.`;
         },
         aramaSonuclari() {
             return this.yerlerHazir && this.aramaMetni.trim() ? Arama.ara(yerListesi, this.aramaMetni, 50) : [];

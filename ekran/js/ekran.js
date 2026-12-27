@@ -110,5 +110,13 @@
         uyandir();
     }
 
-    return { diniGunMetni, saatUyarisi, dilimUyarisi, guncellemeBildirimi, guncellemeNotu, korumayiBaslat, KAYMALAR };
+    // Hiç yer seçilmemişse kullanılacak yer. 4.1.7 ve öncesinde varsayılan Menzil'di: yer seçmeden kurulmuş
+    // programlar güncellenince Menzil'de kalır. Yeni kurulumda ana program sayfayı ?ayar=1 veya ?ilk=1 ile açar.
+    function varsayilanYer(masaustu, sorgu) {
+        return masaustu && !/[?&](ayar|ilk)=1/.test(sorgu)
+            ? { id: "d907", ad: "Menzil, Adıyaman", ulke: "Türkiye" }
+            : { id: "c34", ad: "İstanbul", ulke: "Türkiye" };
+    }
+
+    return { varsayilanYer, diniGunMetni, saatUyarisi, dilimUyarisi, guncellemeBildirimi, guncellemeNotu, korumayiBaslat, KAYMALAR };
 });
