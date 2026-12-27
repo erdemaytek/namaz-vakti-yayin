@@ -1,0 +1,15 @@
+[
+  { "dosyaAdi": "menzil", "text": "Menzil", "yatsiAksamdanSonraDk": 75, "semerkand": { "tip": "district", "id": 907 } },
+  { "dosyaAdi": "amsterdam", "text": "Amsterdam", "semerkand": { "tip": "city", "id": 262 } },
+  { "dosyaAdi": "beringen", "text": "Beringen", "semerkand": { "tip": "city", "id": 206 } },
+  { "dosyaAdi": "berlin", "text": "Berlin", "semerkand": { "tip": "city", "id": 95 } },
+  { "dosyaAdi": "frankfurt", "text": "Frankfurt", "semerkand": { "tip": "city", "id": 111 } },
+  { "dosyaAdi": "hamburg", "text": "Hamburg", "semerkand": { "tip": "city", "id": 124 } },
+  { "dosyaAdi": "kiel", "text": "Kiel", "semerkand": { "tip": "city", "id": 138 } },
+  { "dosyaAdi": "kopenhag", "text": "Kopenhag", "semerkand": { "tip": "city", "id": 221 } },
+  { "dosyaAdi": "koln", "text": "Köln", "semerkand": { "tip": "city", "id": 141 } },
+  { "dosyaAdi": "mulhouse", "text": "Mulhouse", "semerkand": { "tip": "city", "id": 248 } },
+  { "dosyaAdi": "mullheim", "text": "Müllheim", "semerkand": { "tip": "city", "id": 162 } },
+  { "dosyaAdi": "raon", "text": "Raon", "semerkand": { "tip": "city", "id": 254 } },
+  { "dosyaAdi": "strasbourg", "text": "Strasbourg", "semerkand": { "tip": "city", "id": 258 } }
+]

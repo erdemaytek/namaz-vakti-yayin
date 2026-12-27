@@ -1,0 +1,22 @@
+{
+  "ad": "Aydınlık",
+  "arkaPlanGorseli": "",
+  "renkler": {
+    "zemin": "#e8ecf0",
+    "saat-zemin": "#ffffff",
+    "saat-yazi": "#1b2a38",
+    "tarih-zemin": "#1f4e79",
+    "tarih-yazi": "#ffffff",
+    "vakit-zemin": "#ffffff",
+    "vakit-yazi": "#1b2a38",
+    "vakit-baslik-zemin": "#1f4e79",
+    "vakit-baslik-yazi": "#ffffff",
+    "aktif-zemin": "#1e7e34",
+    "aktif-yazi": "#ffffff",
+    "kalan-baslik-zemin": "#1f4e79",
+    "kalan-baslik-yazi": "#ffffff",
+    "kalan-zemin": "#ffffff",
+    "kalan-yazi": "#1b2a38",
+    "vurgu": "#8fc1ee"
+  }
+}

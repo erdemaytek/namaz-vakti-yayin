@@ -1,0 +1,22 @@
+{
+  "ad": "Zümrüt",
+  "arkaPlanGorseli": "",
+  "renkler": {
+    "zemin": "#0f3d33",
+    "saat-zemin": "#0a2c25",
+    "saat-yazi": "#ffffff",
+    "tarih-zemin": "#f4efe0",
+    "tarih-yazi": "#123c32",
+    "vakit-zemin": "#f4efe0",
+    "vakit-yazi": "#123c32",
+    "vakit-baslik-zemin": "#1c6b57",
+    "vakit-baslik-yazi": "#ffffff",
+    "aktif-zemin": "#c9a227",
+    "aktif-yazi": "#1b1b1b",
+    "kalan-baslik-zemin": "#c9a227",
+    "kalan-baslik-yazi": "#1b1b1b",
+    "kalan-zemin": "#0a2c25",
+    "kalan-yazi": "#ffffff",
+    "vurgu": "#c9a227"
+  }
+}

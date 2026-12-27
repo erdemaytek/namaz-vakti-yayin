@@ -1,0 +1,22 @@
+{
+  "ad": "Klasik",
+  "arkaPlanGorseli": "",
+  "renkler": {
+    "zemin": "#273746",
+    "saat-zemin": "#212F3D",
+    "saat-yazi": "#ffffff",
+    "tarih-zemin": "#ffffff",
+    "tarih-yazi": "#212529",
+    "vakit-zemin": "#ffffff",
+    "vakit-yazi": "#212529",
+    "vakit-baslik-zemin": "#A28E2A",
+    "vakit-baslik-yazi": "#ffffff",
+    "aktif-zemin": "#28a745",
+    "aktif-yazi": "#ffffff",
+    "kalan-baslik-zemin": "#943126",
+    "kalan-baslik-yazi": "#ffffff",
+    "kalan-zemin": "#2C3E50",
+    "kalan-yazi": "#ffffff",
+    "vurgu": "#A28E2A"
+  }
+}
