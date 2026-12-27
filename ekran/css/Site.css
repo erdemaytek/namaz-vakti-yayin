@@ -1,0 +1,426 @@
+:root {
+    /* Klasik tema varsayılanları; js/tema.js seçilen temayla değiştirir */
+    --zemin-gorsel: none;
+    --zemin: #273746;
+    --saat-zemin: #212F3D;
+    --saat-yazi: #ffffff;
+    --tarih-zemin: #ffffff;
+    --tarih-yazi: #212529;
+    --vakit-zemin: #ffffff;
+    --vakit-yazi: #212529;
+    --vakit-baslik-zemin: #A28E2A;
+    --vakit-baslik-yazi: #ffffff;
+    --aktif-zemin: #28a745;
+    --aktif-yazi: #ffffff;
+    --kalan-baslik-zemin: #943126;
+    --kalan-baslik-yazi: #ffffff;
+    --kalan-zemin: #2C3E50;
+    --kalan-yazi: #ffffff;
+    --vurgu: #A28E2A;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    background: var(--zemin) var(--zemin-gorsel) center / cover no-repeat fixed;
+    font-family: 'Roboto Condensed', sans-serif;
+    /* Yuvarlak olmayan, ciddi ve okunaklı pano fontu */
+    -webkit-font-smoothing: antialiased;
+    /* Dev fontlardaki tırtıkları düzeltir */
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Okunaklılığı ve vektör kalitesini maksimuma çeker */
+/* TV / Yatay Pano Modu (Tam Ekrana Kilitler - Kaydırma Yok) */
+@media (orientation: landscape) and (min-width: 1100px) {
+
+    html,
+    body {
+        height: 100vh;
+        overflow: hidden;
+    }
+}
+
+/* Esnek Büyüme Kuralları: Sadece TV'lerde devasa büyür, dikey telefonlarda küçülür boşluğu salar */
+.saat-esnek {
+    flex-grow: 1;
+}
+
+/* Mobil Telefon / Dikey Mod (Sayfa Sığmazsa Kaydırmaya İzin Verir) */
+@media (orientation: portrait),
+(max-width: 1099px) {
+
+    html,
+    body {
+        min-height: 100vh;
+        height: auto;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .saat-esnek {
+        flex-grow: 0 !important;
+    }
+
+    .saat-mobil-bosluk {
+        padding-top: 3vh !important;
+        padding-bottom: 5vh !important;
+    }
+
+    /* Dikey (1080x1920) ekranda kutular devleştiği için harflerin de devasa seviyeye çıkmasını sağlayan kilit kurallar */
+    .vakitler {
+        font-size: clamp(2.5rem, 11vw, 250px) !important;
+    }
+
+    .vakitler-header {
+        font-size: clamp(1.5rem, 4vw, 90px) !important;
+    }
+
+    .vakitler-header2 {
+        font-size: clamp(1.2rem, 3.5vw, 80px) !important;
+    }
+
+    .kalanVakit2 {
+        font-size: clamp(3rem, 16vw, 420px) !important;
+    }
+
+    .tarihh {
+        font-size: clamp(1.8rem, 8.5vw, 170px) !important;
+    }
+
+    .tarih-2 {
+        font-size: clamp(1.2rem, 3.2vw, 75px) !important;
+    }
+}
+
+/* Empty header/footer for visual styling from original design */
+.card-header,
+.card-footer {
+    font-size: clamp(1rem, 3vmin, 50px);
+    padding: 0.3rem 1.25rem 0.5rem;
+}
+
+/* Saat boyutları */
+.saat2 {
+    font-size: clamp(3.5rem, 32vmin, 850px);
+    font-weight: 700;
+    color: var(--saat-yazi);
+    line-height: 0.95;
+    font-family: 'Oswald', sans-serif;
+}
+
+.kalanVakit2 {
+    font-size: clamp(1.8rem, 18vmin, 550px);
+    font-weight: 700;
+    color: var(--kalan-yazi);
+    line-height: 0.95;
+    font-family: 'Oswald', sans-serif;
+    transform: translateZ(0);
+    /* Grafik ivmelendirme üzerinden sub-pixel bulanıklığını anında çözer */
+    backface-visibility: hidden;
+    font-variant-numeric: tabular-nums;
+    /* Saniyeler akarken rakamların titremesini ve pürüzlenmesini bitirir */
+    text-shadow: 0 0 1px rgba(255, 255, 255, 0.05);
+    /* Harf yumuşatma zorlaması */
+}
+
+.tarihh {
+    font-size: clamp(1.2rem, 8.5vmin, 175px);
+    font-weight: 700;
+    line-height: 1;
+}
+
+@media (orientation: portrait),
+(max-width: 1100px) {
+    .date-separator {
+        display: none !important;
+    }
+
+    .hijri-date {
+        display: block;
+    }
+}
+
+.vakitler {
+    font-size: clamp(1.2rem, 6vmin, 125px);
+    font-weight: 600;
+    line-height: 1;
+    font-family: 'Oswald', sans-serif;
+}
+
+.vakitler-header {
+    font-size: clamp(0.7rem, 2.5vmin, 70px);
+    font-weight: 700;
+}
+
+.vakitler-header2 {
+    font-size: clamp(0.9rem, 2.5vmin, 50px);
+    font-weight: 700;
+}
+
+.tarih-2 {
+    font-size: clamp(0.7rem, 2vmin, 45px);
+    font-weight: 400;
+}
+
+.bg-kurumsal-koyu-renk {
+    background-color: var(--saat-zemin);
+    color: var(--saat-yazi);
+}
+
+.bg-ara-renk {
+    background-color: var(--kalan-baslik-zemin);
+    color: var(--kalan-baslik-yazi);
+}
+
+.bg-kurumsal-acik-renk {
+    background-color: var(--vakit-baslik-zemin);
+    color: var(--vakit-baslik-yazi);
+}
+
+/* Tarih kartı (saat kartı .bg-kurumsal-koyu-renk ile ayrılır) */
+.card {
+    background-color: var(--tarih-zemin);
+    color: var(--tarih-yazi);
+}
+
+.card.bg-kurumsal-koyu-renk {
+    background-color: var(--saat-zemin);
+    color: var(--saat-yazi);
+}
+
+.card.vakitler-header {
+    background-color: var(--vakit-zemin);
+    color: var(--vakit-yazi);
+}
+
+.card.vakitler-header.vakit-aktif {
+    background-color: var(--aktif-zemin);
+    color: var(--aktif-yazi);
+}
+
+.kalan-kutu {
+    background-color: var(--kalan-zemin);
+    color: var(--kalan-yazi);
+}
+
+.veri-uyari {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    padding: 1.5vmin 3vmin;
+    background-color: #b71c1c;
+    color: #fff;
+    font-size: clamp(1.1rem, 3vmin, 48px);
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Güncelleme bildirimi: sol alt köşede, küçük ve soluk */
+.guncelleme-bildirimi {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: 999;
+    padding: 0.3em 0.9em;
+    border-top-right-radius: 0.5em;
+    background-color: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-size: clamp(0.8rem, 1.7vmin, 32px);
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+.onay-kutusu {
+    max-width: clamp(280px, 35vmin, 600px);
+    margin-top: 0.4rem;
+    padding: 0.6em 0.8em;
+    border: 1px solid var(--vurgu);
+    border-radius: 6px;
+    color: #fff;
+    font-size: clamp(0.9rem, 1.6vmin, 28px);
+    line-height: 1.35;
+}
+
+.guncelleme-dugmesi {
+    width: auto;
+    margin-left: 0.4rem;
+}
+
+.settings-container {
+    position: fixed;
+    bottom: 3vmin;
+    right: 3vmin;
+    z-index: 1000;
+}
+
+.settings-icon {
+    cursor: pointer;
+    font-size: clamp(1rem, 2vmin, 35px);
+    width: clamp(2rem, 3.5vmin, 55px);
+    height: clamp(2rem, 3.5vmin, 55px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(33, 47, 61, 0.6) !important;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.settings-icon:hover {
+    transform: scale(1.1);
+    opacity: 1 !important;
+}
+
+.city-selection {
+    position: absolute;
+    bottom: calc(100% + 20px);
+    right: 0;
+    background-color: rgba(44, 62, 80, 0.95);
+    padding: clamp(1rem, 2vmin, 30px) clamp(1.5rem, 3vmin, 40px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: white;
+    min-width: clamp(280px, 35vmin, 600px);
+    max-height: calc(100vh - 8vmin - 40px);
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+}
+
+.city-selection p {
+    font-size: clamp(1.1rem, 2vmin, 35px);
+    margin-bottom: clamp(10px, 1.5vmin, 25px) !important;
+    color: #ecf0f1;
+}
+
+.city-selection span.text-primary {
+    color: var(--vurgu) !important;
+    /* Kurumsal sarı/altın tonu ile uyum */
+}
+
+.city-selection .form-control {
+    font-size: clamp(1rem, 1.8vmin, 30px);
+    height: auto;
+    padding: clamp(0.5rem, 1vmin, 20px) clamp(1rem, 1.5vmin, 25px);
+    background-color: #273746;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+}
+
+/* Yer arama sonuçları */
+.yer-listesi {
+    max-height: 32vh;
+    overflow-y: auto;
+}
+
+.city-selection .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.yer {
+    display: block;
+    width: 100%;
+    padding: clamp(8px, 1vmin, 18px) clamp(10px, 1.2vmin, 20px);
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    font-size: clamp(1rem, 1.8vmin, 30px);
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+}
+
+.yer:hover,
+.yer:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    outline: none;
+}
+
+.yer-secili {
+    font-weight: 700;
+    color: var(--vurgu);
+}
+
+.yer-ulke {
+    margin-left: 0.6em;
+    font-size: 0.8em;
+    opacity: 0.7;
+}
+
+/* Yaklaşan dini gün */
+.dini-gun {
+    display: inline-block;
+    margin: -0.2em 0 -0.2em 0.5em;
+    padding: 0.15em 0.6em 0.25em;
+    border-radius: 0.3em;
+    background-color: var(--aktif-zemin);
+    color: var(--aktif-yazi);
+    font-size: 1.25em;
+    font-weight: 700;
+}
+
+.dini-gun-satir {
+    font-weight: 700;
+}
+
+/* Ekran yanmasına karşı küçük kaymalar (js/ekran.js) */
+.saat2,
+.tarihh,
+.tarih-2,
+.gunun-yazisi,
+#takvim {
+    transform: translate(var(--kayma-x, 0), var(--kayma-y, 0));
+}
+
+.imlec-gizli,
+.imlec-gizli * {
+    cursor: none !important;
+}
+
+/* Alçak yatay ekranlar: 1366x768 TV'ler ve ölçeklemeli Windows (1280x720, 1536x864). Geri sayım ekrana sığsın. */
+@media (orientation: landscape) and (min-width: 1100px) and (max-height: 900px) {
+    .saat2 {
+        font-size: 26vmin;
+    }
+
+    .saat-mobil-bosluk {
+        padding-top: 1vh !important;
+        padding-bottom: 1vh !important;
+    }
+
+    .kalanVakit2 {
+        font-size: 15vmin;
+    }
+
+    #takvim {
+        padding-top: 0.5rem !important;
+        padding-bottom: 0.5rem !important;
+    }
+
+    .vakitler-header2 {
+        padding-top: 0.5rem !important;
+        padding-bottom: 0.6rem !important;
+    }
+}
+
+/* Dikey ekran ne kadar geniş olursa olsun (1440p, 4K) vakitler 2 sütun x 3 satır kalır */
+@media (orientation: portrait) {
+    #vakitler > .col-xl-2 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    /* Satıra sığmayıp alta inince üstündeki yazıya binmesin */
+    .dini-gun {
+        margin-top: 0.15em;
+        margin-bottom: 0;
+    }
+}

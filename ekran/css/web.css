@@ -1,0 +1,197 @@
+/* Yalnızca internetten açılan sürümde (telefon, tablet) yüklenir; araclar/web_sayfasi.mjs ekler.
+   Ölçüler ekranın hem genişliğine hem görünen yüksekliğine (dvh) bağlıdır: her şey tek ekrana sığar. */
+.dini-gun {
+    margin: 0 0 0 0.5em;
+}
+
+.settings-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+}
+
+/* Dikey telefon ve tablet */
+@media (orientation: portrait) {
+    #app {
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+    }
+
+    .saat-mobil-bosluk {
+        padding: 1.2vh 0 2vh !important;
+    }
+
+    .saat2 {
+        font-size: min(38vw, 16.5vh) !important;
+        font-size: min(38vw, 16.5dvh) !important;
+    }
+
+    .tarihh {
+        margin-bottom: 0.25em !important;
+        font-size: min(8.5vw, 4.4vh) !important;
+        font-size: min(8.5vw, 4.4dvh) !important;
+    }
+
+    .tarih-2 {
+        font-size: min(4.6vw, 2.4vh) !important;
+        font-size: min(4.6vw, 2.4dvh) !important;
+    }
+
+    .dini-gun {
+        display: table;
+        margin: 0.4em auto 0;
+        font-size: 1.1em;
+    }
+
+    #takvim {
+        min-height: 0 !important;
+        padding: 0.5rem !important;
+    }
+
+    #vakitler {
+        margin-top: 0 !important;
+        margin-bottom: 0.4rem !important;
+    }
+
+    #vakitler > div {
+        margin-bottom: 0.4rem !important;
+    }
+
+    #vakitler .card-header {
+        padding: 0.35em !important;
+        font-size: min(4.2vw, 2.3vh) !important;
+        font-size: min(4.2vw, 2.3dvh) !important;
+    }
+
+    .vakitler {
+        font-size: min(12vw, 5.6vh) !important;
+        font-size: min(12vw, 5.6dvh) !important;
+    }
+
+    .vakitler-header2 {
+        padding: 0.45em !important;
+        font-size: min(4.6vw, 2.3vh) !important;
+        font-size: min(4.6vw, 2.3dvh) !important;
+    }
+
+    .kalanVakit2 {
+        font-size: min(16vw, 8.5vh) !important;
+        font-size: min(16vw, 8.5dvh) !important;
+    }
+}
+
+/* Yatay telefon ve tablet: solda saat ve tarih, sağda vakitler ve geri sayım */
+@media (orientation: landscape) and (max-width: 1279px),
+(orientation: landscape) and (max-height: 500px) {
+    #app {
+        flex-direction: row !important;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0 !important;
+    }
+
+    #app > .saat-esnek {
+        flex: 0 0 42% !important;
+        min-width: 0;
+        justify-content: center;
+        background-color: var(--saat-zemin);
+    }
+
+    .saat-esnek {
+        flex-grow: 0 !important;
+    }
+
+    .saat-mobil-bosluk {
+        padding: 0 0 3vh !important;
+    }
+
+    .saat2 {
+        font-size: min(16vw, 38vh) !important;
+    }
+
+    .tarihh {
+        margin-bottom: 0.3em !important;
+        font-size: min(4.6vw, 10vh) !important;
+    }
+
+    .date-separator {
+        display: none !important;
+    }
+
+    .hijri-date {
+        display: block;
+    }
+
+    .tarih-2 {
+        font-size: min(2.2vw, 5.2vh) !important;
+    }
+
+    .dini-gun {
+        display: table;
+        margin: 0.4em auto 0;
+        font-size: 1.1em;
+    }
+
+    #takvim {
+        flex: 1 1 0 !important;
+        min-width: 0;
+        min-height: 0 !important;
+        padding: 0.4rem !important;
+    }
+
+    #vakitler {
+        margin: 0 0 0.3rem !important;
+    }
+
+    #vakitler > div {
+        flex: 0 0 33.333%;
+        max-width: 33.333%;
+        margin-bottom: 0.4rem !important;
+    }
+
+    #vakitler .card-header {
+        padding: 0.3em !important;
+        font-size: min(2.2vw, 5vh) !important;
+    }
+
+    #vakitler .card-body {
+        padding: 0.2rem !important;
+    }
+
+    .vakitler {
+        font-size: min(5.8vw, 13vh) !important;
+    }
+
+    .vakitler-header2 {
+        padding: 0.35em 1em !important;
+        font-size: min(2.2vw, 5vh) !important;
+    }
+
+    .kalan-kutu .card-body {
+        padding: 0.3rem 1rem !important;
+    }
+
+    .kalanVakit2 {
+        font-size: min(9vw, 19vh) !important;
+    }
+}
+
+/* Telefonda ayarlar üstten açılır: klavye çıkınca arama sonuçları görünür kalır */
+@media (max-width: 600px),
+(max-height: 500px) {
+    .city-selection {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        bottom: auto;
+        left: 10px;
+        max-width: 480px;
+        max-height: calc(100vh - 80px);
+        max-height: calc(100dvh - 80px);
+        margin: 0 auto;
+    }
+
+    .onay-kutusu {
+        max-width: none;
+    }
+}

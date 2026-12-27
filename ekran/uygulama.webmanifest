@@ -1,0 +1,17 @@
+{
+  "name": "Namaz Vakti",
+  "short_name": "Namaz Vakti",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#212F3D",
+  "theme_color": "#212F3D",
+  "icons": [
+    {
+      "src": "../simge.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Namaz Vakti</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/Site.css?v=5.6">
+
+  <!-- Uzaktan rahat okunabilirlik ve modern uyum için yerel aktarılan font eklentileri -->
+  <link rel="stylesheet" href="css/local-fonts.css?v=4.0">
+  <script>window.ICERIK_KOKU = "../icerik/";</script>
+  <script src="js/tema.js?v=5.6"></script>
+
+  <link rel="stylesheet" href="css/web.css?v=5.6">
+  <link rel="manifest" href="uygulama.webmanifest">
+  <link rel="icon" href="../simge.png">
+  <link rel="apple-touch-icon" href="../simge.png">
+  <meta name="theme-color" content="#212F3D">
+</head>
+
+<body class="m-0 p-0">
+  <!-- Dış katman: gereksiz margin/paddingler temizlendi -->
+  <div id="app" v-cloak class="d-flex flex-column min-vh-100">
+    <div v-if="uyari" class="veri-uyari">⚠️ {{ uyari }}</div>
+    <div v-if="guncellemeBildirimi" class="guncelleme-bildirimi">{{ guncellemeBildirimi }}</div>
+
+
+    <!-- SAAT ve TARİH KATMANI: Tüm dikey boş alanları yatayda bu kapsayıcı alacak -->
+    <div class="d-flex flex-column saat-esnek">
+      <div id="saat" class="row text-center m-0 saat-esnek">
+        <div class="col-12 p-0 d-flex flex-column justify-content-center saat-esnek">
+          <!-- Saat Kartı: Mobilde normal doldurur, TV'de tüm alanı sömürür -->
+          <div
+            class="card bg-kurumsal-koyu-renk rounded-0 border-0 saat-esnek d-flex flex-column justify-content-center py-2 py-md-4 saat-mobil-bosluk">
+            <div class="card-body p-0 d-flex align-items-center justify-content-center">
+              <div class="saat2">{{ saat }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row text-center m-0 flex-shrink-0">
+        <div class="col-12 p-0">
+          <div class="card rounded-0 border-0">
+            <div class="card-body py-2 py-md-3">
+              <div class="tarihh mb-2 mb-md-3">
+                <span>{{ tarih.toLocaleUpperCase('tr-TR') }}</span>
+                <span class="date-separator"> - </span>
+                <span class="hijri-date">{{ oneCikan }}</span>
+              </div>
+
+              <div class="tarih-2">
+                Bölge: <span class="font-weight-bold">{{ bolgeAdi }}</span> -
+                <span v-if="oneCikan !== gunBuyuk">Gün: <span class="font-weight-bold">{{ gunBuyuk }}</span></span>
+                <span v-else>Hicri: <span class="font-weight-bold">{{ hicriTarih }}</span></span>
+                <span v-if="diniGun" class="dini-gun">{{ diniGun }}</span>
+                <!-- -Rumi: <span class="font-weight-bold">{{ seciliTarihiOlay.Rumi }}</span> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAKVİM VE NAMAZ VAKİTLERİ ALANI (Dikeyde 3 satır 2 sütun esnek büyüme ile) -->
+    <div id="takvim" class="text-center d-flex flex-column flex-grow-1 p-2 p-md-3" style="min-height: 40vh;">
+      <div id="vakitler" class="row mx-1 justify-content-center mb-3 mb-md-4 mt-2 mt-md-3 flex-grow-1 align-items-stretch">
+        
+        <!-- col-md-4 silindi. Böylece 1080p dikeyde (1200px altı) col-6 çalışır (2 Sütun x 3 Satır formatı) -->
+        <div class="col-6 col-xl-2 mb-2 px-1 d-flex flex-column"
+          v-for="(isim, anahtar) in {imsak: 'İMSAK', gunes: 'GÜNEŞ', oglen: 'ÖĞLE', ikindi: 'İKİNDİ', aksam: 'AKŞAM', yatsi: 'YATSI'}"
+          :key="anahtar">
+          
+          <div :class="['card vakitler-header h-100 w-100 border-0 shadow d-flex flex-column', vakitDurumlari[anahtar] ? 'vakit-aktif' : '']">
+            <div :class="['card-header py-2 flex-shrink-0', vakitDurumlari[anahtar] ? 'bg-transparent border-0' : 'bg-kurumsal-acik-renk']" style="font-size: clamp(0.9rem, 3.5vmin, 60px);">{{ isim }}</div>
+            <div class="card-body d-flex align-items-center justify-content-center p-2 flex-grow-1">
+              <span class="vakitler">{{ vakitFormatla(seciliNamazVakti[anahtar]) }}</span>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+
+      <!-- VAKTİN ÇIKMASINA KALAN SÜRE -->
+      <div class="row mx-0 flex-grow-1">
+        <div class="col-12 d-flex justify-content-center p-0 flex-grow-1 mb-2 mb-md-3">
+          <!-- Kutu kendisini içeriğinin (yazıların) genişliğine göre sınırlandıracak (width: auto) -->
+          <div class="d-flex flex-column kalan-kutu">
+            <div class="card-header bg-ara-renk vakitler-header2 border-0 py-3 px-5">VAKTİN ÇIKMASINA KALAN SÜRE</div>
+            <div class="card-body p-0 px-4 py-2 py-md-3 d-flex justify-content-center align-items-center flex-grow-1">
+              <div class="kalanVakit2">{{ kalanNamazVakti }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-container">
+      <div class="settings-icon text-white rounded-circle p-2 bg-dark shadow" style="opacity: 0.7;"
+        @click="toggleCitySelection">⚙️</div>
+      <div v-if="showCitySelection" class="city-selection shadow text-left">
+        <p class="font-weight-bold mb-2">Mevcut Bölge: <span class="text-primary">{{ yer.ad }}</span></p>
+        <input ref="arama" type="search" class="form-control" v-model="aramaMetni" @keyup.enter="yerSec(aramaSonuclari[0])"
+          placeholder="Şehir veya ilçe ara…" autocomplete="off" spellcheck="false">
+        <div class="yer-listesi mt-2">
+          <button v-for="y in aramaSonuclari" :key="y.id" type="button"
+            :class="['yer', y.id === yer.id ? 'yer-secili' : '']" @click="yerSec(y)">
+            {{ y.ad }}<span class="yer-ulke">{{ y.ulke }}</span>
+          </button>
+          <p v-if="aramaMetni.trim() && !aramaSonuclari.length" class="mb-0 mt-2">{{ yerlerHazir ? 'Sonuç bulunamadı.' : 'Yer listesi yükleniyor…' }}</p>
+        </div>
+        <button type="button" class="yer mt-2" role="checkbox" :aria-checked="hicriOnde ? 'true' : 'false'" @click="hicriDegistir">{{ hicriOnde ? '☑' : '☐' }} Hicri tarihi öne çıkar</button>
+        <button type="button" class="yer" role="checkbox" :aria-checked="yatsi75 ? 'true' : 'false'" @click="yatsiTikla">{{ yatsi75 ? '☑' : '☐' }} Yatsı, akşamdan 75 dakika sonra girsin</button>
+        <div v-if="yatsiOnayi" class="onay-kutusu">
+          <strong>Emin misiniz?</strong> {{ yatsiOnayMetni }}
+          <div class="d-flex mt-2">
+            <button type="button" class="yer yer-secili" @click="yatsiAyarla(true)">Evet, uygula</button>
+            <button type="button" class="yer" @click="yatsiOnayi = false">Vazgeç</button>
+          </div>
+        </div>
+        <p class="font-weight-bold mt-3 mb-2">Tema</p>
+        <select class="form-control" :value="seciliTema" @change="temaDegistir($event.target.value)">
+          <option v-for="t in temalar" :key="t.id" :value="t.id">{{ t.ad }}</option>
+        </select>
+        <div v-if="masaustu" class="mt-3">
+          <button type="button" class="yer" @click="masaustu.gorunum()">🖥️ Görünümü değiştir</button>
+          <button type="button" class="yer" @click="masaustu.cik()">✖ Programı kapat</button>
+          <div class="d-flex align-items-center mt-2">
+            <small style="opacity: 0.7;">{{ surumNotu }}</small>
+            <button v-if="guncellemeDenetlenebilir" type="button" class="yer guncelleme-dugmesi" title="Güncellemeleri denetle" aria-label="Güncellemeleri denetle" @click="masaustu.guncellemeDenetle()">🔄</button>
+          </div>
+          <small v-if="guncellemeNotu" class="d-block mt-1">{{ guncellemeNotu }}</small>
+          <button v-if="guncelleme && guncelleme.asama === 'hazir'" type="button" class="yer yer-secili mt-1" @click="masaustu.guncellemeKur()">⬇️ Şimdi kur (ekran kısa süre kapanır)</button>
+        </div>
+        <p v-if="veriNotu" class="mt-3 mb-0">⚠️ {{ veriNotu }}</p>
+      </div>
+    </div>
+  </div>
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+  <script src="js/vue.js"></script>
+  <script src="js/arama.js?v=5.6"></script>
+  <script src="js/ekran.js?v=5.6"></script>
+  <script src="js/vakit.js?v=5.6"></script>
+  <script src="js/vue_app.js?v=5.6"></script>
+</body>
+
+</html>
