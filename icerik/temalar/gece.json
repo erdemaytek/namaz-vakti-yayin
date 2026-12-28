@@ -2,7 +2,7 @@
   "ad": "Gece",
   "arkaPlanGorseli": "",
   "renkler": {
-    "zemin": "#0b0f14",
+    "zemin": "#05080b",
     "saat-zemin": "#05080b",
     "saat-yazi": "#f2e6c9",
     "tarih-zemin": "#11181f",
@@ -15,8 +15,10 @@
     "aktif-yazi": "#0b0f14",
     "kalan-baslik-zemin": "#22303d",
     "kalan-baslik-yazi": "#d9c48a",
-    "kalan-zemin": "#11181f",
+    "kalan-zemin": "#161f28",
     "kalan-yazi": "#f2e6c9",
-    "vurgu": "#d9c48a"
+    "vurgu": "#d9c48a",
+    "bilgi-baslik-zemin": "#22303d",
+    "bilgi-baslik-yazi": "#d9c48a"
   }
 }

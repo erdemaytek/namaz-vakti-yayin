@@ -17,6 +17,8 @@
     "kalan-baslik-yazi": "#ffffff",
     "kalan-zemin": "#ffffff",
     "kalan-yazi": "#1b2a38",
-    "vurgu": "#8fc1ee"
+    "vurgu": "#8fc1ee",
+    "bilgi-baslik-zemin": "#1f4e79",
+    "bilgi-baslik-yazi": "#ffffff"
   }
 }

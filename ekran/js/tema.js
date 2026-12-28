@@ -6,7 +6,7 @@
         "zemin", "saat-zemin", "saat-yazi", "tarih-zemin", "tarih-yazi",
         "vakit-zemin", "vakit-yazi", "vakit-baslik-zemin", "vakit-baslik-yazi",
         "aktif-zemin", "aktif-yazi", "kalan-baslik-zemin", "kalan-baslik-yazi",
-        "kalan-zemin", "kalan-yazi", "vurgu"
+        "kalan-zemin", "kalan-yazi", "bilgi-baslik-zemin", "bilgi-baslik-yazi", "vurgu"
     ];
     const RENK = /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\))$/i;
     const GORSEL = /^[\w-]+\.(jpe?g|png|webp)$/i;

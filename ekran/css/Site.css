@@ -1,22 +1,22 @@
 :root {
     /* Klasik tema varsayılanları; js/tema.js seçilen temayla değiştirir */
     --zemin-gorsel: none;
-    --zemin: #273746;
+    --zemin: #212F3D;
     --saat-zemin: #212F3D;
     --saat-yazi: #ffffff;
     --tarih-zemin: #ffffff;
     --tarih-yazi: #212529;
     --vakit-zemin: #ffffff;
     --vakit-yazi: #212529;
-    --vakit-baslik-zemin: #A28E2A;
+    --vakit-baslik-zemin: #B08D2E;
     --vakit-baslik-yazi: #ffffff;
     --aktif-zemin: #28a745;
     --aktif-yazi: #ffffff;
-    --kalan-baslik-zemin: #943126;
+    --kalan-baslik-zemin: #B08D2E;
     --kalan-baslik-yazi: #ffffff;
-    --kalan-zemin: #2C3E50;
+    --kalan-zemin: #30445a;
     --kalan-yazi: #ffffff;
-    --vurgu: #A28E2A;
+    --vurgu: #B08D2E;
 }
 
 html,
@@ -179,6 +179,12 @@ body {
 .bg-kurumsal-acik-renk {
     background-color: var(--vakit-baslik-zemin);
     color: var(--vakit-baslik-yazi);
+}
+
+/* Günün bilgisi başlığı; temada tanımlı değilse vakit başlığının rengini alır */
+.bilgi-baslik {
+    background-color: var(--bilgi-baslik-zemin, var(--vakit-baslik-zemin));
+    color: var(--bilgi-baslik-yazi, var(--vakit-baslik-yazi));
 }
 
 /* Tarih kartı (saat kartı .bg-kurumsal-koyu-renk ile ayrılır) */
@@ -363,12 +369,52 @@ body {
     border-radius: 0.3em;
     background-color: var(--aktif-zemin);
     color: var(--aktif-yazi);
-    font-size: 1.25em;
+    font-size: 1em;
     font-weight: 700;
 }
 
-.dini-gun-satir {
-    font-weight: 700;
+/* Vakit ekranı (iki ekranlı kullanım): kartlardan artan bütün yer kalan süreye verilir */
+.vakit-ekrani {
+    --kalan-baslik: clamp(36px, 6.5vmin, 120px);
+    min-height: 100vh;
+    padding-top: 2.2vmin;
+    padding-bottom: 2.2vmin;
+}
+
+.vakit-ekrani .kalan-alan {
+    flex: 1 1 0;
+    min-height: 24vmin;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    container-type: size;
+}
+
+.vakit-ekrani .vakitler-header2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--kalan-baslik);
+    padding: 0 1rem !important;
+    font-size: calc(var(--kalan-baslik) * 0.54) !important;
+}
+
+.vakit-ekrani .kalanVakit2 {
+    font-size: min(23cqw, calc((100cqh - var(--kalan-baslik)) * 0.82)) !important;
+    line-height: 1.04;
+    white-space: nowrap;
+}
+
+/* Dikey ekranda genişlik sınırlar; kartlar ile kalan süre ortada bir arada durur */
+@media (orientation: portrait) {
+    .vakit-ekrani #takvim {
+        justify-content: center;
+    }
+
+    .vakit-ekrani .kalan-alan {
+        flex: 0 0 calc(var(--kalan-baslik) + 27vw);
+        margin-top: 3vmin;
+    }
 }
 
 /* Ekran yanmasına karşı küçük kaymalar (js/ekran.js) */

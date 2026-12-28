@@ -1,8 +1,8 @@
 [
   { "id": "klasik", "ad": "Klasik" },
   { "id": "gece", "ad": "Gece" },
-  { "id": "lacivert", "ad": "Lacivert" },
   { "id": "turkuaz", "ad": "Turkuaz" },
   { "id": "zumrut", "ad": "Zümrüt" },
+  { "id": "kum", "ad": "Kum" },
   { "id": "aydinlik", "ad": "Aydınlık" }
 ]

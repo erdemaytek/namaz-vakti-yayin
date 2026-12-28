@@ -208,7 +208,11 @@ var app = new Vue({
         }
     },
     mounted() {
-        Tema.liste().then(data => { this.temalar = data; })
+        Tema.liste().then(data => {
+            this.temalar = data;
+            // Seçili tema listeden kaldırılmışsa varsayılana döner.
+            if (!data.some(t => t.id === this.seciliTema)) this.temaDegistir("klasik");
+        })
             .catch(err => console.error("Temalar yüklenemedi:", err));
 
         // İki ekranlı kullanımda diğer pencerede yapılan seçim bu pencereye de yansır.

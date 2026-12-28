@@ -2,7 +2,7 @@
   "ad": "Turkuaz",
   "arkaPlanGorseli": "",
   "renkler": {
-    "zemin": "#0b7f8b",
+    "zemin": "#075e69",
     "saat-zemin": "#075e69",
     "saat-yazi": "#ffffff",
     "tarih-zemin": "#e9f8f8",
@@ -15,8 +15,10 @@
     "aktif-yazi": "#1d1405",
     "kalan-baslik-zemin": "#12989f",
     "kalan-baslik-yazi": "#ffffff",
-    "kalan-zemin": "#075e69",
+    "kalan-zemin": "#0b7f8b",
     "kalan-yazi": "#ffffff",
-    "vurgu": "#5fe0dc"
+    "vurgu": "#5fe0dc",
+    "bilgi-baslik-zemin": "#12989f",
+    "bilgi-baslik-yazi": "#ffffff"
   }
 }
