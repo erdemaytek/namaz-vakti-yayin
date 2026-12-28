@@ -1,0 +1,24 @@
+{
+  "ad": "Bakır",
+  "arkaPlanGorseli": "",
+  "renkler": {
+    "zemin": "#2b2422",
+    "saat-zemin": "#2b2422",
+    "saat-yazi": "#fff6ec",
+    "tarih-zemin": "#f8efe6",
+    "tarih-yazi": "#33261f",
+    "vakit-zemin": "#f8efe6",
+    "vakit-yazi": "#33261f",
+    "vakit-baslik-zemin": "#9a5b3a",
+    "vakit-baslik-yazi": "#ffffff",
+    "aktif-zemin": "#efc36b",
+    "aktif-yazi": "#2a1c08",
+    "kalan-baslik-zemin": "#9a5b3a",
+    "kalan-baslik-yazi": "#ffffff",
+    "kalan-zemin": "#3e3330",
+    "kalan-yazi": "#fff6ec",
+    "bilgi-baslik-zemin": "#5a453c",
+    "bilgi-baslik-yazi": "#fff6ec",
+    "vurgu": "#e2a37c"
+  }
+}

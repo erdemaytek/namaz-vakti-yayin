@@ -162,7 +162,7 @@ body {
 }
 
 .tarih-2 {
-    font-size: clamp(0.7rem, 2vmin, 45px);
+    font-size: clamp(0.7rem, 3.3vmin, 75px);
     font-weight: 400;
 }
 

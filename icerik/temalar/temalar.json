@@ -3,6 +3,9 @@
   { "id": "gece", "ad": "Gece" },
   { "id": "turkuaz", "ad": "Turkuaz" },
   { "id": "zumrut", "ad": "Zümrüt" },
+  { "id": "murdum", "ad": "Mürdüm" },
+  { "id": "bakir", "ad": "Bakır" },
+  { "id": "adacayi", "ad": "Adaçayı" },
   { "id": "kum", "ad": "Kum" },
   { "id": "aydinlik", "ad": "Aydınlık" }
 ]

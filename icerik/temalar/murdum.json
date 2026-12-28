@@ -1,0 +1,24 @@
+{
+  "ad": "Mürdüm",
+  "arkaPlanGorseli": "",
+  "renkler": {
+    "zemin": "#2b1b33",
+    "saat-zemin": "#2b1b33",
+    "saat-yazi": "#ffffff",
+    "tarih-zemin": "#f6f0f5",
+    "tarih-yazi": "#2b1b33",
+    "vakit-zemin": "#f6f0f5",
+    "vakit-yazi": "#2b1b33",
+    "vakit-baslik-zemin": "#68457a",
+    "vakit-baslik-yazi": "#ffffff",
+    "aktif-zemin": "#e0a88f",
+    "aktif-yazi": "#26130f",
+    "kalan-baslik-zemin": "#68457a",
+    "kalan-baslik-yazi": "#ffffff",
+    "kalan-zemin": "#3d2848",
+    "kalan-yazi": "#ffffff",
+    "bilgi-baslik-zemin": "#54386a",
+    "bilgi-baslik-yazi": "#ffffff",
+    "vurgu": "#e0a88f"
+  }
+}
